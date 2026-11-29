@@ -36,7 +36,10 @@ export function createLocalePicker(select: HTMLSelectElement, caption: HTMLLabel
   listbox.className = 'locale-picker-options';
   listbox.setAttribute('role', 'listbox');
   listbox.setAttribute('aria-labelledby', caption.id);
-  listbox.hidden = true;
+  const popover = listbox as HTMLDivElement & { showPopover?: () => void; hidePopover?: () => void };
+  const supportsPopover = typeof popover.showPopover === 'function' && typeof popover.hidePopover === 'function';
+  if (supportsPopover) listbox.setAttribute('popover', 'manual');
+  else listbox.hidden = true;
 
   const options = Array.from(select.options, (option) => {
     const row = document.createElement('button');
@@ -90,19 +93,49 @@ export function createLocalePicker(select: HTMLSelectElement, caption: HTMLLabel
     }
     currentName.textContent = select.selectedOptions[0]?.textContent || select.value;
   };
-  const close = (returnFocus = false) => {
-    listbox.hidden = true;
-    trigger.setAttribute('aria-expanded', 'false');
-    if (returnFocus) trigger.focus();
-  };
   let typeAhead = '';
   let resetTypeAhead: number | undefined;
+  let listboxOpen = false;
+  const positionListbox = () => {
+    const bounds = trigger.getBoundingClientRect();
+    const margin = 8;
+    const gap = 4;
+    const maxHeight = 256;
+    const spaceBelow = Math.max(0, window.innerHeight - bounds.bottom - margin - gap);
+    const spaceAbove = Math.max(0, bounds.top - margin - gap);
+    const opensAbove = spaceBelow < Math.min(maxHeight, 180) && spaceAbove > spaceBelow;
+    const availableHeight = opensAbove ? spaceAbove : spaceBelow;
+    const width = Math.min(bounds.width, window.innerWidth - margin * 2);
+    const left = Math.max(margin, Math.min(bounds.left, window.innerWidth - margin - width));
+    listbox.style.position = 'fixed';
+    listbox.style.inset = 'auto';
+    listbox.style.left = `${left}px`;
+    listbox.style.width = `${width}px`;
+    listbox.style.maxHeight = `${Math.max(48, Math.min(maxHeight, availableHeight))}px`;
+    listbox.style.top = opensAbove ? 'auto' : `${bounds.bottom + gap}px`;
+    listbox.style.bottom = opensAbove ? `${window.innerHeight - bounds.top + gap}px` : 'auto';
+  };
   const open = () => {
-    listbox.hidden = false;
+    positionListbox();
+    if (supportsPopover) popover.showPopover!();
+    else listbox.hidden = false;
+    listboxOpen = true;
     trigger.setAttribute('aria-expanded', 'true');
     options[select.selectedIndex]?.focus();
   };
-  trigger.addEventListener('click', () => (listbox.hidden ? open() : close()));
+  const repositionIfOpen = () => {
+    if (listboxOpen) positionListbox();
+  };
+  window.addEventListener('resize', repositionIfOpen);
+  window.addEventListener('scroll', repositionIfOpen, true);
+  const close = (returnFocus = false) => {
+    if (supportsPopover && listboxOpen) popover.hidePopover!();
+    else listbox.hidden = true;
+    listboxOpen = false;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (returnFocus) trigger.focus();
+  };
+  trigger.addEventListener('click', () => (listboxOpen ? close() : open()));
   trigger.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();

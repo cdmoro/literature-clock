@@ -23550,6 +23550,12 @@
         "sources": [
           "https://www.nli.org.il/he/books/NNL_ALEPH990013182120205171/NLI"
         ]
+      },
+      "pl-PL": {
+        "value": "Miguel de Cervantes Saavedra",
+        "sources": [
+          "https://www.bn.org.pl/download/document/1653665282.pdf"
+        ]
       }
     },
     "Miha Mazzini": {
@@ -32133,6 +32139,12 @@
         "value": "וירג'יניה וולף",
         "sources": [
           "https://www.e-vrit.co.il/author/412/%D7%95%D7%99%D7%A8%D7%92_%D7%99%D7%A0%D7%99%D7%94_%D7%95%D7%95%D7%9C%D7%A3?orderby=2"
+        ]
+      },
+      "pl-PL": {
+        "value": "Wirginia Woolf",
+        "sources": [
+          "https://przepisy.bn.org.pl/aneksy"
         ]
       }
     },
