@@ -144,10 +144,9 @@ function renderReferences(
       link.title = `${linkLocale} — ${language}`;
       if (region) {
         const flag = document.createElement('img');
-        flag.src = `https://flagcdn.com/20x15/${region}.png`;
-        flag.srcset = `https://flagcdn.com/40x30/${region}.png 2x, https://flagcdn.com/60x45/${region}.png 3x`;
-        flag.width = 20;
-        flag.height = 15;
+        flag.src = `https://flagcdn.com/h20/${region}.png`;
+        flag.srcset = `https://flagcdn.com/h40/${region}.png 2x, https://flagcdn.com/h60/${region}.png 3x`;
+        flag.height = 20;
         flag.alt = '';
         flag.loading = 'lazy';
         flag.decoding = 'async';

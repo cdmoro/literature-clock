@@ -265,9 +265,8 @@
 
 #quote-details .detail-link-locale img {
   display: block;
-  width: 1.1rem;
+  width: auto;
   height: 0.825rem;
-  object-fit: cover;
   border-radius: 0.08rem;
 }
 
