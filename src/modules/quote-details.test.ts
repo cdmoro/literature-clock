@@ -43,12 +43,12 @@ test('keeps the selected quote and requests its exact source passage only when e
           locale: 'fr-FR',
           time: '00:59',
           work: {
-            'es-MX': 'https://example.com/es',
+            es: 'https://example.com/es',
             'fr-FR': 'https://example.com/work-fr',
           },
           author: { de: 'https://example.com/author', ja: 'https://example.com/author-ja' },
           read: { 'en-GB': 'https://example.com/read', de: 'https://example.com/read-de' },
-          passage: { 'fr-CA': 'https://example.com/passage', en: 'https://example.com/passage-en' },
+          passage: { 'fr-FR': 'https://example.com/passage', en: 'https://example.com/passage-en' },
         },
       }),
     })
@@ -85,13 +85,13 @@ test('keeps the selected quote and requests its exact source passage only when e
   expect(dialog.querySelector('.detail-time')?.textContent).toBe('casi la una');
   expect(dialog.querySelector('.detail-source')?.tagName).toBe('DETAILS');
   expect(dialog.querySelector('.detail-references h3')?.textContent).toBe('Seguir leyendo');
-  expect(dialog.querySelector('.detail-links a[hreflang=es-MX]')?.getAttribute('href')).toBe('https://example.com/es');
-  expect(dialog.querySelectorAll('.detail-links a svg').length).toBe(8);
+  expect(dialog.querySelector('.detail-links a[hreflang=es]')?.getAttribute('href')).toBe('https://example.com/es');
+  expect(dialog.querySelector('.detail-links a[hreflang=es] span')?.textContent).toBe('Sobre la obra (es-ES)');
+  expect(dialog.querySelectorAll('.detail-links a svg').length).toBe(6);
   expect([...dialog.querySelectorAll('.detail-links a')].map((link) => link.textContent)).toEqual([
-    'Leer el pasaje (francés)',
-    'Sobre la obra',
-    'Sobre el autor (alemán)',
-    'Leer la obra completa (inglés)',
+    'Leer el pasaje (fr-FR)',
+    'Sobre la obra (es-ES)',
+    'Sobre la obra (fr-FR)',
   ]);
   expect(dialog.querySelector('.detail-links a')?.getAttribute('target')).toBe('_blank');
   expect(fetch).toHaveBeenCalledTimes(1);
