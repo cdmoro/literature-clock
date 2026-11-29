@@ -2,6 +2,7 @@ import SETTINGS from './settings-strings';
 import { store } from '../store';
 import { getBaseLocale, getInterfaceLocale, getQuoteLocales, translateStrings } from './locales';
 import { updateQuote } from './quotes';
+import { createLanguageFlag } from '../utils/language-flag';
 import type { Locale } from '../types';
 
 export function initLanguagePreferences() {
@@ -19,7 +20,10 @@ export function initLanguagePreferences() {
     input.type = 'checkbox';
     input.value = option.value;
     input.checked = selected.includes(option.value as Locale);
-    label.append(input, document.createElement('span'));
+    label.append(input);
+    const flag = createLanguageFlag(option.value);
+    if (flag) label.append(flag);
+    label.append(document.createElement('span'));
     options.append(label);
     return input;
   });
@@ -29,11 +33,11 @@ export function initLanguagePreferences() {
     inputs.forEach((input, index) => {
       const option = select.options[index];
       const name = (option.textContent || option.value).replace(`(${option.value})`, '').trim();
-      input.nextElementSibling!.textContent = `${name} (${option.value})`;
+      input.parentElement!.querySelector('span')!.textContent = `${name} (${option.value})`;
     });
     const chosen = inputs.filter((input) => input.checked);
     document.getElementById('quote-language-summary')!.textContent = chosen.length
-      ? chosen.map((input) => input.nextElementSibling!.textContent).join(', ')
+      ? chosen.map((input) => input.parentElement!.querySelector('span')!.textContent).join(', ')
       : SETTINGS[getBaseLocale(getInterfaceLocale())].settings_languages_follow_interface;
   };
   const changeQuoteLanguages = (languages: Locale[]) => {

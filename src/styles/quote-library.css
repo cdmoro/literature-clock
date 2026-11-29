@@ -263,13 +263,6 @@
   text-underline-offset: 0.2em;
 }
 
-#quote-details .detail-link-locale img {
-  display: block;
-  width: auto;
-  height: 0.825rem;
-  border-radius: 0.08rem;
-}
-
 #quote-details .detail-link-locale:is(:hover, :focus-visible) {
   text-decoration-color: currentColor;
 }

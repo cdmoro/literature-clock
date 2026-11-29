@@ -5,6 +5,7 @@ import { closeDialogOnBackdropClick } from '../utils/dialog';
 import { isCollectible } from '../utils/quote-collection';
 import { appendQuotePassage } from '../utils/quote-markup';
 import { setTextLocale } from '../utils/text-direction';
+import { createLanguageFlag } from '../utils/language-flag';
 import { getBaseLocale, getInterfaceLocale } from './locales';
 import { readingIcon } from './reading-icons';
 import { readingStrings } from './reading-ui';
@@ -17,23 +18,6 @@ type QuoteDetails = {
   work?: Links;
   read?: Links;
   passage?: Links;
-};
-
-const DEFAULT_LANGUAGE_REGIONS: Record<string, string> = {
-  ar: 'ae',
-  de: 'de',
-  el: 'gr',
-  en: 'gb',
-  es: 'es',
-  fr: 'fr',
-  he: 'il',
-  it: 'it',
-  ja: 'jp',
-  ko: 'kr',
-  pl: 'pl',
-  pt: 'pt',
-  ru: 'ru',
-  zh: 'cn',
 };
 
 const detailRequests = new Map<string, Promise<Record<string, QuoteDetails>>>();
@@ -134,7 +118,6 @@ function renderReferences(
       const linkLocale = locale === 'es' ? 'es-ES' : locale;
       const languageCode = locale.split('-')[0];
       const language = languageNames.of(languageCode) || linkLocale;
-      const region = new Intl.Locale(linkLocale).region?.toLowerCase() || DEFAULT_LANGUAGE_REGIONS[languageCode];
       link.href = links[locale];
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
@@ -142,17 +125,8 @@ function renderReferences(
       link.className = 'detail-link-locale';
       link.lang = linkLocale;
       link.title = `${linkLocale} — ${language}`;
-      if (region) {
-        const flag = document.createElement('img');
-        flag.src = `https://flagcdn.com/h20/${region}.png`;
-        flag.srcset = `https://flagcdn.com/h40/${region}.png 2x, https://flagcdn.com/h60/${region}.png 3x`;
-        flag.height = 20;
-        flag.alt = '';
-        flag.loading = 'lazy';
-        flag.decoding = 'async';
-        flag.setAttribute('aria-hidden', 'true');
-        link.append(flag);
-      }
+      const flag = createLanguageFlag(linkLocale);
+      if (flag) link.append(flag);
       link.append(document.createTextNode(language));
       localeGroup.append(link);
     }
