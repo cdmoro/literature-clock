@@ -86,6 +86,7 @@ function renderReferences(
 ) {
   const list = document.createElement('ul');
   list.className = 'detail-links';
+  const languageNames = new Intl.DisplayNames([uiLocale], { type: 'language', languageDisplay: 'standard' });
   const references = [
     [details.passage, labels.quotePassageSource, 'document'],
     [details.work, labels.quoteAboutWork, 'book'],
@@ -102,18 +103,27 @@ function renderReferences(
     }).filter((locale, index, resolved) => resolved.indexOf(locale) === index);
     if (!locales.length) continue;
     const item = document.createElement('li');
+    item.className = 'detail-link-group';
+    item.insertAdjacentHTML('afterbegin', readingIcon(icon));
+    const caption = document.createElement('span');
+    caption.className = 'detail-link-label';
+    caption.textContent = `${label}: `;
+    const localeGroup = document.createElement('span');
+    localeGroup.className = 'detail-link-locales';
+    item.append(caption, localeGroup);
     for (const locale of locales) {
+      if (localeGroup.childElementCount) localeGroup.append(document.createTextNode(' • '));
       const link = document.createElement('a');
+      const linkLocale = locale === 'es' ? 'es-ES' : locale;
       link.href = links[locale];
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.hreflang = locale;
-      const caption = document.createElement('span');
-      caption.textContent = `${label} (${locale === 'es' ? 'es-ES' : locale})`;
-      link.insertAdjacentHTML('afterbegin', readingIcon(icon));
-      link.append(caption);
-      link.insertAdjacentHTML('beforeend', readingIcon('external'));
-      item.append(link);
+      link.hreflang = linkLocale;
+      link.className = 'detail-link-locale';
+      link.lang = linkLocale;
+      link.title = linkLocale;
+      link.textContent = languageNames.of(locale.split('-')[0]) || linkLocale;
+      localeGroup.append(link);
     }
     list.append(item);
   }

@@ -85,13 +85,13 @@ test('keeps the selected quote and requests its exact source passage only when e
   expect(dialog.querySelector('.detail-time')?.textContent).toBe('casi la una');
   expect(dialog.querySelector('.detail-source')?.tagName).toBe('DETAILS');
   expect(dialog.querySelector('.detail-references h3')?.textContent).toBe('Seguir leyendo');
-  expect(dialog.querySelector('.detail-links a[hreflang=es]')?.getAttribute('href')).toBe('https://example.com/es');
-  expect(dialog.querySelector('.detail-links a[hreflang=es] span')?.textContent).toBe('Sobre la obra (es-ES)');
-  expect(dialog.querySelectorAll('.detail-links a svg').length).toBe(6);
-  expect([...dialog.querySelectorAll('.detail-links a')].map((link) => link.textContent)).toEqual([
-    'Leer el pasaje (fr-FR)',
-    'Sobre la obra (es-ES)',
-    'Sobre la obra (fr-FR)',
+  expect(dialog.querySelectorAll('.detail-link-group')[1]?.textContent).toBe('Sobre la obra: español • francés');
+  expect(dialog.querySelector('.detail-link-locale[hreflang=es-ES]')?.getAttribute('href')).toBe('https://example.com/es');
+  expect(dialog.querySelectorAll('.detail-link-group > svg').length).toBe(2);
+  expect([...dialog.querySelectorAll('.detail-link-locale')].map((link) => [link.getAttribute('hreflang'), link.textContent])).toEqual([
+    ['fr-FR', 'francés'],
+    ['es-ES', 'español'],
+    ['fr-FR', 'francés'],
   ]);
   expect(dialog.querySelector('.detail-links a')?.getAttribute('target')).toBe('_blank');
   expect(fetch).toHaveBeenCalledTimes(1);

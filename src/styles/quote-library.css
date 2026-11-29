@@ -229,36 +229,37 @@
   padding-inline-start: 0.125rem;
 }
 
-#quote-details .detail-links a {
-  display: inline-grid;
-  grid-template-columns: 0.875rem minmax(0, auto) 0.625rem;
+#quote-details .detail-links .detail-link-group {
+  display: flex;
   align-items: baseline;
   gap: 0.4rem;
-  box-sizing: border-box;
-  max-width: 100%;
-  min-height: 1.625rem;
   padding-block: 0.2rem;
   color: inherit;
   font-size: 0.825rem;
   line-height: 1.45;
-  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-#quote-details .detail-links a > svg {
-  width: 100%;
+#quote-details .detail-links .detail-link-group > svg {
+  width: 0.875rem;
   height: auto;
   align-self: start;
   margin-block-start: 0.15rem;
   opacity: 0.65;
+  flex: 0 0 auto;
 }
 
-#quote-details .detail-links a > span {
+#quote-details .detail-link-label {
+  flex: 0 0 auto;
+}
+
+#quote-details .detail-link-locale {
+  color: inherit;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
   text-underline-offset: 0.2em;
 }
 
-#quote-details .detail-links a:is(:hover, :focus-visible) > span {
+#quote-details .detail-link-locale:is(:hover, :focus-visible) {
   text-decoration-color: currentColor;
 }
