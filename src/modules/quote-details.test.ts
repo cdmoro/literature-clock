@@ -87,6 +87,9 @@ test('keeps the selected quote and requests its exact source passage only when e
   expect(dialog.querySelector('.detail-references h3')?.textContent).toBe('Seguir leyendo');
   expect(dialog.querySelectorAll('.detail-link-group')[1]?.textContent).toBe('Sobre la obra: español • francés');
   expect(dialog.querySelector('.detail-link-locale[hreflang=es-ES]')?.getAttribute('href')).toBe('https://example.com/es');
+  expect(dialog.querySelector('.detail-link-locale[hreflang=es-ES] img')?.getAttribute('src')).toBe(
+    'https://flagcdn.com/20x15/es.png',
+  );
   expect(dialog.querySelectorAll('.detail-link-group > svg').length).toBe(2);
   expect([...dialog.querySelectorAll('.detail-link-locale')].map((link) => [link.getAttribute('hreflang'), link.textContent])).toEqual([
     ['fr-FR', 'francés'],

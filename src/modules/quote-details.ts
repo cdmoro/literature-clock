@@ -19,6 +19,23 @@ type QuoteDetails = {
   passage?: Links;
 };
 
+const DEFAULT_LANGUAGE_REGIONS: Record<string, string> = {
+  ar: 'ae',
+  de: 'de',
+  el: 'gr',
+  en: 'gb',
+  es: 'es',
+  fr: 'fr',
+  he: 'il',
+  it: 'it',
+  ja: 'jp',
+  ko: 'kr',
+  pl: 'pl',
+  pt: 'pt',
+  ru: 'ru',
+  zh: 'cn',
+};
+
 const detailRequests = new Map<string, Promise<Record<string, QuoteDetails>>>();
 
 function loadDetails(id: string) {
@@ -115,14 +132,29 @@ function renderReferences(
       if (localeGroup.childElementCount) localeGroup.append(document.createTextNode(' • '));
       const link = document.createElement('a');
       const linkLocale = locale === 'es' ? 'es-ES' : locale;
+      const languageCode = locale.split('-')[0];
+      const language = languageNames.of(languageCode) || linkLocale;
+      const region = new Intl.Locale(linkLocale).region?.toLowerCase() || DEFAULT_LANGUAGE_REGIONS[languageCode];
       link.href = links[locale];
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.hreflang = linkLocale;
       link.className = 'detail-link-locale';
       link.lang = linkLocale;
-      link.title = linkLocale;
-      link.textContent = languageNames.of(locale.split('-')[0]) || linkLocale;
+      link.title = `${linkLocale} — ${language}`;
+      if (region) {
+        const flag = document.createElement('img');
+        flag.src = `https://flagcdn.com/20x15/${region}.png`;
+        flag.srcset = `https://flagcdn.com/40x30/${region}.png 2x, https://flagcdn.com/60x45/${region}.png 3x`;
+        flag.width = 20;
+        flag.height = 15;
+        flag.alt = '';
+        flag.loading = 'lazy';
+        flag.decoding = 'async';
+        flag.setAttribute('aria-hidden', 'true');
+        link.append(flag);
+      }
+      link.append(document.createTextNode(language));
       localeGroup.append(link);
     }
     list.append(item);

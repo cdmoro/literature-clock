@@ -254,10 +254,21 @@
 }
 
 #quote-details .detail-link-locale {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   color: inherit;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
   text-underline-offset: 0.2em;
+}
+
+#quote-details .detail-link-locale img {
+  display: block;
+  width: 1.1rem;
+  height: 0.825rem;
+  object-fit: cover;
+  border-radius: 0.08rem;
 }
 
 #quote-details .detail-link-locale:is(:hover, :focus-visible) {
