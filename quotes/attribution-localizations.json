@@ -27530,7 +27530,13 @@
       "ja-JP": "ロバート・ルイス・スティーブンソン",
       "ru-RU": "Роберт Луи Стивенсон",
       "zh-CN": "罗伯特·路易斯·史蒂文森",
-      "he-IL": "רוברט לואיס סטיבנסון"
+      "he-IL": "רוברט לואיס סטיבנסון",
+      "pl-PL": {
+        "value": "Robert Ludwik Stevenson",
+        "sources": [
+          "https://www.bn.org.pl/download/document/1540383143.pdf"
+        ]
+      }
     },
     "Robert Ludlum": {
       "ar-AE": {

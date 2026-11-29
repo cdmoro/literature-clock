@@ -57,12 +57,12 @@
   width: 100%;
   max-height: none;
 }
-#settings-dialog .ui-language-picker {
+#settings-dialog .locale-picker {
   position: relative;
   width: 100%;
   min-width: 0;
 }
-#settings-dialog .ui-language-picker-trigger {
+#settings-dialog .locale-picker-trigger {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -79,11 +79,11 @@
   text-align: start;
   cursor: pointer;
 }
-#settings-dialog .ui-language-picker-trigger:focus-visible {
+#settings-dialog .locale-picker-trigger:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
 }
-#settings-dialog .ui-language-picker-current {
+#settings-dialog .locale-picker-current {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -92,11 +92,11 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#settings-dialog .ui-language-picker-current-name {
+#settings-dialog .locale-picker-current-name {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#settings-dialog .ui-language-picker-trigger::after {
+#settings-dialog .locale-picker-trigger::after {
   content: '';
   flex: 0 0 0.4rem;
   width: 0.4rem;
@@ -106,10 +106,10 @@
   border-bottom: 1.5px solid currentColor;
   transform: rotate(45deg);
 }
-#settings-dialog .ui-language-picker-trigger[aria-expanded='true']::after {
+#settings-dialog .locale-picker-trigger[aria-expanded='true']::after {
   transform: rotate(225deg);
 }
-#settings-dialog .ui-language-picker-options {
+#settings-dialog .locale-picker-options {
   position: absolute;
   z-index: 5;
   inset: calc(100% + 0.2rem) 0 auto;
@@ -122,10 +122,10 @@
   background: var(--background);
   box-shadow: 0 0.5rem 1.5rem #0004;
 }
-#settings-dialog .ui-language-picker-options[hidden] {
+#settings-dialog .locale-picker-options[hidden] {
   display: none;
 }
-#settings-dialog .ui-language-picker-option {
+#settings-dialog .locale-picker-option {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -141,15 +141,15 @@
   text-align: start;
   cursor: pointer;
 }
-#settings-dialog .ui-language-picker-option:hover,
-#settings-dialog .ui-language-picker-option[aria-selected='true'] {
+#settings-dialog .locale-picker-option:hover,
+#settings-dialog .locale-picker-option[aria-selected='true'] {
   background: color-mix(in srgb, var(--accent-color), transparent 84%);
 }
-#settings-dialog .ui-language-picker-option:focus-visible {
+#settings-dialog .locale-picker-option:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: -2px;
 }
-#settings-dialog .ui-language-picker-check {
+#settings-dialog .locale-picker-check {
   margin-inline-start: auto;
   color: var(--accent-color);
 }
