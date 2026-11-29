@@ -12351,7 +12351,13 @@
       "ja-JP": "ゲルハルト・ハウプトマン",
       "ru-RU": "Герхарт Гауптман",
       "zh-CN": "格哈特·豪普特曼",
-      "he-IL": "גרהרט האופטמן"
+      "he-IL": "גרהרט האופטמן",
+      "pl-PL": {
+        "value": "Gerhard Hauptmann",
+        "sources": [
+          "https://www.bn.org.pl/download/document/1764681470.pdf"
+        ]
+      }
     },
     "Gilbert Parker": {
       "ar-AE": {
@@ -24907,7 +24913,13 @@
       "ru-RU": "Оскар Уайльд",
       "zh-CN": "奥斯卡·王尔德",
       "ko-KR": "오스카 와일드",
-      "he-IL": "אוסקר ווילד"
+      "he-IL": "אוסקר ווילד",
+      "pl-PL": {
+        "value": "Oskar Wilde",
+        "sources": [
+          "https://abc.uw.edu.pl/katalog/ksiazka/3478?r=all"
+        ]
+      }
     },
     "Ottessa Moshfegh": {
       "ar-AE": {

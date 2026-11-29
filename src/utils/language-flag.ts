@@ -17,13 +17,16 @@ const DEFAULT_LANGUAGE_REGIONS: Record<string, string> = {
 
 export function createLanguageFlag(locale: string) {
   const language = locale.split('-')[0];
-  const region = new Intl.Locale(locale).region?.toLowerCase() || DEFAULT_LANGUAGE_REGIONS[language];
-  if (!region) return;
-
   const flag = document.createElement('img');
   flag.className = 'language-flag';
-  flag.src = `https://flagcdn.com/h20/${region}.png`;
-  flag.srcset = `https://flagcdn.com/h40/${region}.png 2x, https://flagcdn.com/h60/${region}.png 3x`;
+  if (language === 'eo') {
+    flag.src = '/assets/flag-eo.png';
+  } else {
+    const region = new Intl.Locale(locale).region?.toLowerCase() || DEFAULT_LANGUAGE_REGIONS[language];
+    if (!region) return;
+    flag.src = `https://flagcdn.com/h20/${region}.png`;
+    flag.srcset = `https://flagcdn.com/h40/${region}.png 2x, https://flagcdn.com/h60/${region}.png 3x`;
+  }
   flag.alt = '';
   flag.loading = 'lazy';
   flag.decoding = 'async';
