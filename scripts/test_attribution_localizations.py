@@ -144,7 +144,7 @@ class AttributionLocalizationTest(unittest.TestCase):
         catalog = read_attribution_localizations(ROOT / 'quotes/attribution-localizations.json')
         for author, title, parent_title, brazilian_title in [
             ('David Mitchell', 'Cloud Atlas', 'Atlas das Nuvens', 'Atlas de nuvens'),
-            ('David Foster Wallace', 'Infinite Jest', 'A Piada Infinita', 'A Piada Infinita'),
+            ('David Foster Wallace', 'Infinite Jest', 'A Piada Infinita', 'Graça infinita'),
         ]:
             row = {'Id': 'test', 'Author': author, 'Title': title}
             self.assertEqual(resolve_attribution(row, 'pt-PT', {}, catalog)[0], parent_title)
