@@ -156,7 +156,9 @@ test('keeps the selected quote and requests its exact source passage only when e
     expect(document.querySelector('.detail-metadata')?.textContent).toBe('Hora 01:00 · português (pt-PT)');
     expect([...document.querySelectorAll<HTMLAnchorElement>('.detail-links a')].map((link) => link.href)).toEqual([
       'https://example.com/author-br',
+      'https://example.com/author-pt-pt',
       'https://example.com/read-pt',
+      'https://example.com/read-pt-pt',
     ]);
   });
   expect(document.querySelector('details.detail-source > summary')?.textContent).toBe('Citação original · português (pt-BR)');
