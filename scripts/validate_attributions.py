@@ -107,14 +107,20 @@ def main():
     work_count = len({(row['Author'], row['Title']) for row in source_rows})
     print(f'{len(source_rows)} source quotes; {author_count} normalized authors; {work_count} normalized works.')
     locales = [args.locale] if args.locale else sorted(translations)
+    english_source_locales = {'en-GB', 'en-US'}
     for locale in locales:
-        authors_done = sum(locale in values for values in author_coverage.values())
-        works_done = sum(locale in values for values in work_coverage.values())
+        source_is_target_language = locale in english_source_locales
+        authors_done = author_count if source_is_target_language else sum(
+            locale in values for values in author_coverage.values())
+        works_done = work_count if source_is_target_language else sum(
+            locale in values for values in work_coverage.values())
         authors_explicit = sum(locale in forms for forms in localizations['authors'].values())
         works_explicit = sum(locale in forms for titles in localizations['works'].values()
                              for forms in titles.values())
         print(f'{locale}: {authors_done}/{author_count} authors and {works_done}/{work_count} works localized; '
               f'{author_count - authors_done} authors and {work_count - works_done} works use source forms.')
+        if source_is_target_language:
+            print('  English source values are canonical for this locale.')
         if locale in ATTRIBUTION_PARENTS:
             print(f'  Explicit: {authors_explicit} authors, {works_explicit} works; '
                   f'inherited from {ATTRIBUTION_PARENTS[locale]}: '

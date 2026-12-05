@@ -6,6 +6,7 @@ import SETTINGS from './settings-strings';
 import { Locale, Quote } from '../types';
 import { fitQuote } from '../utils';
 import { appendQuotePassage } from '../utils/quote-markup';
+import { createLocalePicker } from './locale-picker';
 
 const strings = () => SETTINGS[getBaseLocale(getInterfaceLocale())];
 let translationRequest = 0;
@@ -226,6 +227,7 @@ export function initBilingual() {
     option.dataset.text = locale;
     select.add(option);
   }
+  const refreshLocalePicker = createLocalePicker(select, languageRow.querySelector('label')!);
   for (const button of [toolbarButton, switchButton]) button.addEventListener('click', () => store.toggle('bilingual'));
   select.addEventListener('change', () => store.set('translation-locale', select.value as Locale | ''));
   const refresh = () => {
@@ -260,6 +262,7 @@ export function initBilingual() {
       option.textContent = option.value
         ? labels[getBaseLocale(option.value as Locale)]
         : strings().bilingual_select_language;
+    refreshLocalePicker();
   };
   store.subscribe((state, previous) => {
     refresh();

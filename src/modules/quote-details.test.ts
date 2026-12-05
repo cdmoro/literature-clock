@@ -43,12 +43,12 @@ test('keeps the selected quote and requests its exact source passage only when e
           locale: 'fr-FR',
           time: '00:59',
           work: {
-            'es-MX': 'https://example.com/es',
+            es: 'https://example.com/es',
             'fr-FR': 'https://example.com/work-fr',
           },
           author: { de: 'https://example.com/author', ja: 'https://example.com/author-ja' },
           read: { 'en-GB': 'https://example.com/read', de: 'https://example.com/read-de' },
-          passage: { 'fr-CA': 'https://example.com/passage', en: 'https://example.com/passage-en' },
+          passage: { 'fr-FR': 'https://example.com/passage', en: 'https://example.com/passage-en' },
         },
       }),
     })
@@ -85,13 +85,16 @@ test('keeps the selected quote and requests its exact source passage only when e
   expect(dialog.querySelector('.detail-time')?.textContent).toBe('casi la una');
   expect(dialog.querySelector('.detail-source')?.tagName).toBe('DETAILS');
   expect(dialog.querySelector('.detail-references h3')?.textContent).toBe('Seguir leyendo');
-  expect(dialog.querySelector('.detail-links a[hreflang=es-MX]')?.getAttribute('href')).toBe('https://example.com/es');
-  expect(dialog.querySelectorAll('.detail-links a svg').length).toBe(8);
-  expect([...dialog.querySelectorAll('.detail-links a')].map((link) => link.textContent)).toEqual([
-    'Leer el pasaje (francés)',
-    'Sobre la obra',
-    'Sobre el autor (alemán)',
-    'Leer la obra completa (inglés)',
+  expect(dialog.querySelectorAll('.detail-link-group')[1]?.textContent).toBe('Sobre la obra: español • francés');
+  expect(dialog.querySelector('.detail-link-locale[hreflang=es-ES]')?.getAttribute('href')).toBe('https://example.com/es');
+  expect(dialog.querySelector('.detail-link-locale[hreflang=es-ES] img')?.getAttribute('src')).toBe(
+    'https://flagcdn.com/h20/es.png',
+  );
+  expect(dialog.querySelectorAll('.detail-link-group > svg').length).toBe(2);
+  expect([...dialog.querySelectorAll('.detail-link-locale')].map((link) => [link.getAttribute('hreflang'), link.textContent])).toEqual([
+    ['fr-FR', 'francés'],
+    ['es-ES', 'español'],
+    ['fr-FR', 'francés'],
   ]);
   expect(dialog.querySelector('.detail-links a')?.getAttribute('target')).toBe('_blank');
   expect(fetch).toHaveBeenCalledTimes(1);
@@ -153,7 +156,9 @@ test('keeps the selected quote and requests its exact source passage only when e
     expect(document.querySelector('.detail-metadata')?.textContent).toBe('Hora 01:00 · português (pt-PT)');
     expect([...document.querySelectorAll<HTMLAnchorElement>('.detail-links a')].map((link) => link.href)).toEqual([
       'https://example.com/author-br',
+      'https://example.com/author-pt-pt',
       'https://example.com/read-pt',
+      'https://example.com/read-pt-pt',
     ]);
   });
   expect(document.querySelector('details.detail-source > summary')?.textContent).toBe('Citação original · português (pt-BR)');

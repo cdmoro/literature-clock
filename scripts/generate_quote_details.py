@@ -13,11 +13,15 @@ WEB_DIRECTORY = ROOT / 'public/quote-details'
 def check_links(links, where):
     if not isinstance(links, dict):
         raise ValueError(f'{where}: expected a language-to-URL map')
+    seen_urls = {}
     for locale, url in links.items():
         source_language(locale)
         parsed = urlsplit(url)
         if parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None:
             raise ValueError(f'{where}: expected a public HTTPS URL for {locale}')
+        if url in seen_urls:
+            raise ValueError(f'{where}: URL is assigned to both {seen_urls[url]} and {locale}; use the actual link language')
+        seen_urls[url] = locale
 
 
 def build_index(directory, enabled_locales):

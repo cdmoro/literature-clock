@@ -5,6 +5,7 @@ import { closeDialogOnBackdropClick } from '../utils/dialog';
 import { isCollectible } from '../utils/quote-collection';
 import { appendQuotePassage } from '../utils/quote-markup';
 import { setTextLocale } from '../utils/text-direction';
+import { createLanguageFlag } from '../utils/language-flag';
 import { getBaseLocale, getInterfaceLocale } from './locales';
 import { readingIcon } from './reading-icons';
 import { readingStrings } from './reading-ui';
@@ -80,13 +81,13 @@ function renderAttribution(quote: Quote, locale: string, useOriginalNames = fals
 function renderReferences(
   details: QuoteDetails,
   uiLocale: string,
+  quoteLocale: string,
   sourceLocale: string,
   labels: (typeof STRINGS)['en-GB'],
 ) {
   const list = document.createElement('ul');
   list.className = 'detail-links';
-  const language = uiLocale.split('-')[0];
-  const names = new Intl.DisplayNames([uiLocale], { type: 'language', languageDisplay: 'standard' });
+  const languageNames = new Intl.DisplayNames([uiLocale], { type: 'language', languageDisplay: 'standard' });
   const references = [
     [details.passage, labels.quotePassageSource, 'document'],
     [details.work, labels.quoteAboutWork, 'book'],
@@ -95,33 +96,40 @@ function renderReferences(
   ] as const;
   for (const [links, label, icon] of references) {
     if (!links) continue;
-    const available = Object.keys(links).sort();
-    const sourceLanguage = sourceLocale.split('-')[0];
-    const locale = [
-      uiLocale,
-      language,
-      ...available.filter((key) => key.startsWith(`${language}-`)),
-      sourceLocale,
-      sourceLanguage,
-      ...available.filter((key) => key.startsWith(`${sourceLanguage}-`)),
-      'en',
-      ...available.filter((key) => key.startsWith('en-')),
-      ...available,
-    ].find((candidate) => links[candidate]);
-    if (!locale) continue;
+    const preferred = [uiLocale, quoteLocale, sourceLocale];
+    const locales = [...new Set(preferred)].flatMap((candidate) => {
+      if (links[candidate]) return [candidate];
+      const languageOnly = candidate.split('-')[0];
+      return links[languageOnly] ? [languageOnly] : [];
+    }).filter((locale, index, resolved) => resolved.indexOf(locale) === index);
+    if (!locales.length) continue;
     const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = links[locale];
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.hreflang = locale;
+    item.className = 'detail-link-group';
+    item.insertAdjacentHTML('afterbegin', readingIcon(icon));
     const caption = document.createElement('span');
-    const linkLanguage = locale.split('-')[0];
-    caption.textContent = linkLanguage === language ? label : `${label} (${names.of(linkLanguage) || linkLanguage})`;
-    link.insertAdjacentHTML('afterbegin', readingIcon(icon));
-    link.append(caption);
-    link.insertAdjacentHTML('beforeend', readingIcon('external'));
-    item.append(link);
+    caption.className = 'detail-link-label';
+    caption.textContent = `${label}: `;
+    const localeGroup = document.createElement('span');
+    localeGroup.className = 'detail-link-locales';
+    item.append(caption, localeGroup);
+    for (const locale of locales) {
+      if (localeGroup.childElementCount) localeGroup.append(document.createTextNode(' • '));
+      const link = document.createElement('a');
+      const linkLocale = locale === 'es' ? 'es-ES' : locale;
+      const languageCode = locale.split('-')[0];
+      const language = languageNames.of(languageCode) || linkLocale;
+      link.href = links[locale];
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.hreflang = linkLocale;
+      link.className = 'detail-link-locale';
+      link.lang = linkLocale;
+      link.title = `${linkLocale} — ${language}`;
+      const flag = createLanguageFlag(linkLocale);
+      if (flag) link.append(flag);
+      link.append(document.createTextNode(language));
+      localeGroup.append(link);
+    }
     list.append(item);
   }
   if (!list.childElementCount) return;
@@ -242,7 +250,7 @@ export function openQuoteDetails(quote: ResolvedQuote, trigger: HTMLButtonElemen
         });
         excerpt.append(disclosure);
       }
-      const links = renderReferences(details, uiLocale, sourceLocale || quote.locale, labels);
+      const links = renderReferences(details, uiLocale, quote.locale, sourceLocale || quote.locale, labels);
       if (links) supplemental.append(links);
     })
     .catch(() => {

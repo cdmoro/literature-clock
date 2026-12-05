@@ -134,6 +134,30 @@ Four additional regional exceptions have edition evidence:
 | The Undomestic Goddess | Samantha Sweet, executiva do lar | [Record](https://www.record.com.br/products/samantha-sweet-executiva-do-lar) |
 | Shall We Tell the President? | Vamos contar ao presidente? | [AABB library's Record edition record](https://www.aabbportoalegre.com.br/biblioteca/detalhes/vamos-contar-ao-presidente/3379) |
 
+The later attribution audit added six more verified Brazilian forms:
+
+| Work | Brazilian display | Evidence |
+| --- | --- | --- |
+| Full Dark, No Stars | Escuridão total sem estrelas | [Companhia das Letras](https://www.companhiadasletras.com.br/livro/9788581052755/escuridao-total-sem-estrelas) |
+| If It Bleeds | Com sangue | [Companhia das Letras](https://www.companhiadasletras.com.br/livro/9788556510976/com-sangue) |
+| Hard-Boiled Wonderland and the End of the World | O Fim do Mundo e o impiedoso País das Maravilhas | [Companhia das Letras](https://www.companhiadasletras.com.br/livro/9788556522078/o-fim-do-mundo-e-o-impiedoso-pais-das-maravilhas) |
+| 11/22/63 | Novembro de 63 | [Companhia das Letras](https://www.companhiadasletras.com.br/livro/9788581051901/novembro-de-63) |
+| Bridget Jones’s Diary | O Diário de Bridget Jones | [AABB Porto Alegre library record](https://www.aabbportoalegre.com.br/biblioteca/detalhes/o-diario-de-bridget-jones/7562) |
+| Room | Quarto | [Record / Verus](https://www.record.com.br/products/quarto) |
+
+The parent pt-PT form for Room was also corrected from “Sala” to “O Quarto de
+Jack”, as listed by [Porto Editora](https://www.portoeditora.pt/produtos/ficha/o-quarto-de-jack/10709256).
+
+For *Reprieve*, no Portuguese translated edition title was located in the
+catalogues checked. The pt-PT entry now uses the dictionary-supported editorial
+form “Trégua” (a temporary pause or relief), inherited by pt-BR; it is not
+presented as a published title. [Cambridge](https://dictionary.cambridge.org/dictionary/english-portuguese/reprieve)
+lists *trégua* as a noun translation, and [Infopédia](https://www.infopedia.pt/dicionarios/lingua-portuguesa/tr%C3%A9gua)
+defines it as a temporary cessation or relief.
+
+Blind Willow, Sleeping Woman uses the reviewed descriptive pt-BR form
+“Salgueiro cego, mulher adormecida”; a Brazilian edition title was not confirmed.
+
 The parent catalogue also had incomplete or mistranslated titles. It now uses
 [Mrs. Dalloway](https://www.relogiodagua.pt/produto/mrs-dalloway/) rather than
 “Sra.”, [1Q84](https://static.fnac-static.com/multimedia/PT/pdf/9789724620534.pdf)
@@ -216,8 +240,8 @@ Three further work exceptions have been added:
 | A Matter of Honor | Um Caso de Honra | Verified in a contemporary Bertrand Brasil listing, [Brazilian National Library newspaper archive](https://hemeroteca-pdf.bn.gov.br/325538/per325538_1988_02022.pdf) |
 | Kitchens of the Great Midwest | Cozinhas do Grande Meio-Oeste | Reviewed descriptive form; a published Brazilian edition title has not been confirmed. “Meio-Oeste” identifies the US region in Brazilian usage. |
 
-There are now eleven Brazilian work overrides (ten with edition evidence and
-one editorial form). All 989 author forms and 1,517 remaining work forms inherit
+There are now 24 Brazilian work overrides (22 with edition evidence and
+two editorial forms). All 989 author forms and 1,504 remaining work forms inherit
 from pt-PT. Matching forms such as Falsa impressão are not duplicated merely to
 attach another regional key.
 

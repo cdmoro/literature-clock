@@ -37,6 +37,7 @@ test('language choices start empty and interface changes update the quote langua
   expect(document.getElementById('follow-ui-language')).toBeNull();
   expect(document.querySelectorAll('#quote-language-options input:checked')).toHaveLength(0);
   expect(document.getElementById('quote-language-options')!.hidden).toBe(false);
+  expect(language('es-ES').parentElement?.querySelector('img')?.getAttribute('src')).toBe('https://flagcdn.com/h20/es.png');
   expect(document.getElementById('clear-languages-action')!.hidden).toBe(true);
   selectUi('es-ES');
   expect(store.get('locale')).toBe('es-ES');
@@ -154,7 +155,7 @@ test('changing only the interface preserves the quote and translates controls an
   expect(updateQuote).not.toHaveBeenCalled();
   expect(readingStrings().pause).toBe('Mettre en pause');
   for (const input of document.querySelectorAll<HTMLInputElement>('#quote-language-options input')) {
-    expect(input.nextElementSibling!.textContent!.split(`(${input.value})`)).toHaveLength(2);
+    expect(input.parentElement!.querySelector('span')!.textContent!.split(`(${input.value})`)).toHaveLength(2);
   }
 });
 
@@ -184,7 +185,7 @@ test('Greek is selectable for the interface and quote rotation', () => {
   language('el-GR').click();
   expect(store.get('quote-locales')).toBe('el-GR');
   expect(getRandomLocale()).toBe('el-GR');
-  expect(language('el-GR').nextElementSibling!.textContent).toContain('(el-GR)');
+  expect(language('el-GR').parentElement!.querySelector('span')!.textContent).toContain('(el-GR)');
 });
 
 test('Chinese is selectable for the interface and quote rotation', () => {

@@ -2,12 +2,16 @@ import SETTINGS from './settings-strings';
 import { store } from '../store';
 import { getBaseLocale, getInterfaceLocale, getQuoteLocales, translateStrings } from './locales';
 import { updateQuote } from './quotes';
+import { createLanguageFlag } from '../utils/language-flag';
+import { createLocalePicker } from './locale-picker';
 import type { Locale } from '../types';
 
 export function initLanguagePreferences() {
   const select = document.querySelector<HTMLSelectElement>('#ui-locale-select')!;
   const options = document.getElementById('quote-language-options')!;
   select.value = getBaseLocale(getInterfaceLocale());
+  const caption = select.closest('.settings-row')!.querySelector('label')!;
+  const refreshInterfaceLanguagePicker = createLocalePicker(select, caption);
   // Preserve the old random-language preference as an explicit selection of all languages.
   let selected = getQuoteLocales();
   if (!selected.length && store.get('quote-locales') !== '')
@@ -19,7 +23,10 @@ export function initLanguagePreferences() {
     input.type = 'checkbox';
     input.value = option.value;
     input.checked = selected.includes(option.value as Locale);
-    label.append(input, document.createElement('span'));
+    label.append(input);
+    const flag = createLanguageFlag(option.value);
+    if (flag) label.append(flag);
+    label.append(document.createElement('span'));
     options.append(label);
     return input;
   });
@@ -29,12 +36,13 @@ export function initLanguagePreferences() {
     inputs.forEach((input, index) => {
       const option = select.options[index];
       const name = (option.textContent || option.value).replace(`(${option.value})`, '').trim();
-      input.nextElementSibling!.textContent = `${name} (${option.value})`;
+      input.parentElement!.querySelector('span')!.textContent = `${name} (${option.value})`;
     });
     const chosen = inputs.filter((input) => input.checked);
     document.getElementById('quote-language-summary')!.textContent = chosen.length
-      ? chosen.map((input) => input.nextElementSibling!.textContent).join(', ')
+      ? chosen.map((input) => input.parentElement!.querySelector('span')!.textContent).join(', ')
       : SETTINGS[getBaseLocale(getInterfaceLocale())].settings_languages_follow_interface;
+    refreshInterfaceLanguagePicker();
   };
   const changeQuoteLanguages = (languages: Locale[]) => {
     // Keep the current UI language when choosing a different quote catalogue.

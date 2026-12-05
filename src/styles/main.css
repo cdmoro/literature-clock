@@ -69,6 +69,17 @@ a:visited {
   color: var(--accent-color);
 }
 
+.language-flag {
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 0.875rem;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 0.1rem;
+  object-fit: contain;
+  object-position: center;
+}
+
 blockquote {
   font-family: var(--override-quote-font-family, var(--locale-quote-font-family, var(--quote-font-family)));
   font-weight: 100;
